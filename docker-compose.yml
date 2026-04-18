@@ -1,0 +1,17 @@
+name: vertex-auto-auth
+
+services:
+  proxy:
+    container_name: vertex-auto-auth
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      HOME: /root
+    ports:
+      - "7865:7865"
+    volumes:
+      - ${HOME}/.config/gcloud:/root/.config/gcloud
+    restart: unless-stopped
